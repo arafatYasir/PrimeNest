@@ -49,7 +49,7 @@ export const FOOTER_COLUMNS = [
         links: [
             { label: "Dashboard", href: "/dashboard" },
             { label: "Manage Listings", href: "/dashboard/properties" },
-            { label: "Lead Inbox", href: "/dashboard/inbox" },
+            { label: "Lead Inbox", href: "/inbox" },
         ],
     },
     {
@@ -199,7 +199,7 @@ export const dashboardQuickActions = [
         icon: MessageSquare,
         title: "View Lead Inbox",
         description: "Check new messages and conversations from interested buyers.",
-        to: "/dashboard/inbox",
+        to: "/inbox",
     },
     {
         icon: Heart,

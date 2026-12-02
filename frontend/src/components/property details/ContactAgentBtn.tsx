@@ -31,8 +31,8 @@ const ContactAgentBtn = ({ sellerId, propertyId }: Props) => {
             return findOrCreateConversation(token ?? "", sellerId, propertyId);
         },
         onSuccess: (conversationId) => {
-            // Navigate to "/dashboard/inbox" by attatching the conversation id in query params
-            navigate(`/dashboard/inbox?conversationId=${conversationId}`);
+            // Navigate to "/inbox" by attatching the conversation id in query params
+            navigate(`/inbox?conversationId=${conversationId}`);
         },
         onError: (err) => {
             toast.error(err.message, {

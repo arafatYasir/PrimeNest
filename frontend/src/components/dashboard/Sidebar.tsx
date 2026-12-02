@@ -5,7 +5,6 @@ import {
     Building2,
     Heart,
     User,
-    MessageSquare,
     ArrowLeft,
     Menu,
     ChevronsRight,
@@ -31,7 +30,6 @@ const navLinks = [
     { name: 'Add Property', path: '/dashboard/add-property', icon: PlusCircle },
     { name: 'Saved Properties', path: '/dashboard/saved', icon: Heart },
     { name: 'Agent Profile', path: '/dashboard/profile', icon: User },
-    { name: 'Inbox', path: '/dashboard/inbox', icon: MessageSquare },
     { name: 'Transactions', path: '/dashboard/transactions', icon: CreditCard },
 ];
 
