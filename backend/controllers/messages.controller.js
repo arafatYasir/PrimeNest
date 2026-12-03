@@ -1,0 +1,144 @@
+import Message from "../models/message.model.js";
+import Conversation from "../models/conversation.model.js";
+import { uploadToCloudinary } from "../services/cloudinary.service.js";
+import { validateFile } from "../lib/helpers.js";
+
+export async function createMessage(req, res, next) {
+    try {
+        const userId = req.user._id;
+        const { conversationId } = req.params;
+        const { textContent } = req.body;
+
+        // Validate if text or file is present
+        if (!textContent.trim() && req.file && validateFile(req.file)) {
+            const error = new Error("The message is empty!");
+            error.statusCode = 400;
+
+            throw error;
+        }
+
+        // Validate conversation exists and user is a participant
+        const conversation = await Conversation.findOne({
+            _id: conversationId,
+            participants: { $in: [userId] }
+        });
+
+        if (!conversation) {
+            const error = new Error("Conversation not found or access denied");
+            error.statusCode = 404;
+            throw error;
+        }
+
+        let messageData = {
+            conversationId,
+            senderId: userId,
+            textContent: textContent || null
+        };
+
+        // Handle file upload if present
+        if (req.file) {
+            const fileCategory = validateFile(req.file);
+
+            // Generate unique filename using timestamp and random bytes
+            const timestamp = Date.now();
+            const randomBytes = Math.random().toString(36).substring(2, 10);
+            const uniqueId = `${timestamp}_${randomBytes}`;
+            const fileExtension = req.file.originalname.split('.').pop();
+            const publicId = `PrimeNest/messages/${conversationId}/${uniqueId}.${fileExtension}`;
+
+            // Upload to Cloudinary
+            const cloudinaryResult = await uploadToCloudinary(req.file.buffer, publicId, fileCategory);
+
+            messageData = {
+                ...messageData,
+                mediaContent: cloudinaryResult.url,
+                mediaType: fileCategory,
+                fileName: req.file.originalname,
+                fileSize: req.file.size
+            };
+        }
+
+        // Create message
+        const message = await Message.create(messageData);
+
+        // Populate sender info for response
+        const populatedMessage = await Message.findById(message._id)
+            .populate("senderId", "fullName profilePic");
+
+        // Update conversation's last message and unread count
+        await Conversation.findByIdAndUpdate(conversationId, {
+            $set: {
+                lastMessage: {
+                    text: message.textContent || message.fileName,
+                    senderId: userId,
+                    createdAt: message.createdAt
+                },
+                $inc: { unreadCount: 1 } // Increment for other participant
+            }
+        });
+
+        return res.status(200).json({
+            success: true,
+            data: populatedMessage
+        });
+
+    } catch (e) {
+        next(e);
+    }
+}
+
+export async function getMessages(req, res, next) {
+    try {
+        const userId = req.user._id;
+        const { conversationId } = req.params;
+
+        // Validate page and limit parameters
+        let page = parseInt(req.query.page) || 1;
+        let limit = parseInt(req.query.limit) || 30;
+
+        // Validate constraints
+        if (page < 1) page = 1;
+        if (limit < 1) limit = 1;
+        if (limit > 100) limit = 100;
+
+        const skip = (page - 1) * limit;
+
+        // Validate conversation exists and user is a participant
+        const conversation = await Conversation.findOne({
+            _id: conversationId,
+            participants: { $in: [userId] }
+        });
+
+        if (!conversation) {
+            const error = new Error("Conversation not found or access denied");
+            error.statusCode = 404;
+            throw error;
+        }
+
+        // Fetch messages in chronological order (oldest first)
+        const [messages, messagesCount] = await Message.find({ conversationId })
+            .populate("senderId", "fullName profilePic")
+            .sort({ createdAt: 1 })
+            .skip(skip)
+            .limit(limit + 1);
+        
+        const hasNextPage = messages.length > limit;
+        const data = hasNextPage ? messages.slice(0, limit) : messages;
+
+        // Reset unread count for this conversation for the current user
+        await Conversation.findByIdAndUpdate(conversationId, {
+            $set: { unreadCount: 0 }
+        });
+
+        return res.status(200).json({
+            success: true,
+            data: data,
+            pagination: {
+                hasNextPage
+            }
+        });
+
+    } catch (error) {
+        next(error);
+    }
+}
