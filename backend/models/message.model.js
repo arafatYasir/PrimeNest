@@ -17,6 +17,16 @@ const messageSchema = new Schema(
         },
         mediaContent: {
             type: String
+        },
+        mediaType: {
+            type: String,
+            enum: ["image", "video", "file"]
+        },
+        fileName: {
+            type: String
+        },
+        fileSize: {
+            type: Number
         }
     },
     {

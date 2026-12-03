@@ -13,11 +13,6 @@ const conversationSchema = new Schema(
             type: String,
             required: true,
         },
-        propertyId: {
-            type: mongoose.Schema.Types.ObjectId,
-            ref: "Property",
-            required: true
-        },
         lastMessage: {
             text: {
                 type: String,
@@ -41,7 +36,7 @@ const conversationSchema = new Schema(
     }
 );
 
-conversationSchema.index({ propertyId: 1, participantHash: 1 }, { unique: true });
+conversationSchema.index({ participantHash: 1 }, { unique: true });
 
 const Conversation = mongoose.model("Conversation", conversationSchema);
 export default Conversation;
