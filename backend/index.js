@@ -12,7 +12,7 @@ import usersRouter from "./routes/users.route.js";
 import activitiesRouter from "./routes/activities.route.js";
 import { app, server } from "./lib/socket.js";
 import { createRateLimiter } from "./middlewares/rateLimiter.middleware.js";
-import notificationRouter from "./routes/notifications.route.js"
+import notificationRouter from "./routes/notifications.route.js";
 import conversationRouter from "./routes/conversations.route.js";
 
 // Global rate limiter

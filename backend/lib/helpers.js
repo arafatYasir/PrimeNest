@@ -40,39 +40,25 @@ export function extractPublicId(url) {
     }
 }
 
-export function validateFile(file) {
-    const allowedTypes = {
+export function getFileTypeCategory(file) {
+    const mimeToCategory = {
         image: ["image/png", "image/jpeg", "image/jpg", "image/gif", "image/webp"],
-        video: ["video/mp4", "video/webm", "video/mov", "video/avi"],
-        file: ["application/pdf", "application/zip", "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"]
+        video: ["video/mp4", "video/webm", "video/quicktime", "video/x-msvideo"],
+        file: ["application/pdf", "application/zip", "application/msword",
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document"]
     };
 
-    const maxSize = {
-        image: 10 * 1024 * 1024, // 10MB
-        video: 50 * 1024 * 1024, // 50MB
-        file: 10 * 1024 * 1024   // 10MB
-    };
-
-    // Determine file category based on MIME type
-    let category = null;
-    for (const [cat, types] of Object.entries(allowedTypes)) {
+    for (const [category, types] of Object.entries(mimeToCategory)) {
         if (types.includes(file.mimetype)) {
-            category = cat;
-            break;
+            return category;
         }
     }
 
-    if (!category) {
-        const error = new Error("Unsupported file type");
-        error.statusCode = 400;
-        throw error;
-    }
-
-    if (file.size > maxSize[category]) {
-        const error = new Error(`File exceeds ${category === 'video' ? '50MB' : '10MB'} limit`);
-        error.statusCode = 413;
-        throw error;
-    }
-
-    return category;
+    return "file";
 }
+
+export const maxFileSizes = {
+    image: 10 * 1024 * 1024,  // 10 MB
+    video: 50 * 1024 * 1024,  // 50 MB
+    file: 10 * 1024 * 1024    // 10 MB
+};
