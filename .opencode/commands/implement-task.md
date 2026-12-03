@@ -27,5 +27,5 @@ After implementation:
 - Report changed files.
 - Report actual verification results.
 - Identify unresolved issues.
-
-Do not begin the next task.
+- Update docs/specs/<feature>/tasks.md by marking implemented tasks as completed with [x].
+- Immediately stop the process. And ask for permission to begin the next task.

@@ -18,8 +18,6 @@ Check:
 - Regression risks
 - Completion status of all tasks in the task list
 
-Update docs/specs/<feature>/tasks.md by marking reviewed tasks as completed with [x] or noting any incomplete items.
-
 Do not modify application code.
 
 Return actionable findings in severity order.
