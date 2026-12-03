@@ -1,7 +1,7 @@
-import Message from "../models/message.model.js";
+import { Message } from "../models/message.model.js";
 import Conversation from "../models/conversation.model.js";
 import { uploadToCloudinary } from "../services/cloudinary.service.js";
-import { validateFile } from "../lib/helpers.js";
+import { getFileTypeCategory, maxFileSizes } from "../lib/helpers.js";
 
 export async function createMessage(req, res, next) {
     try {
@@ -10,7 +10,7 @@ export async function createMessage(req, res, next) {
         const { textContent } = req.body;
 
         // Validate if text or file is present
-        if (!textContent.trim() && req.file && validateFile(req.file)) {
+        if (!textContent.trim() && !req.file) {
             const error = new Error("The message is empty!");
             error.statusCode = 400;
 
@@ -37,7 +37,13 @@ export async function createMessage(req, res, next) {
 
         // Handle file upload if present
         if (req.file) {
-            const fileCategory = validateFile(req.file);
+            const fileCategory = getFileTypeCategory(req.file);
+
+            if (req.file.size > maxFileSizes[fileCategory]) {
+                const error = new Error(`File exceeds ${fileCategory === "video" ? "50 MB" : "10 MB"} limit`);
+                error.statusCode = 413;
+                throw error;
+            }
 
             // Generate unique filename using timestamp and random bytes
             const timestamp = Date.now();
@@ -116,7 +122,7 @@ export async function getMessages(req, res, next) {
         }
 
         // Fetch messages in chronological order (oldest first)
-        const [messages, messagesCount] = await Message.find({ conversationId })
+        const messages = await Message.find({ conversationId })
             .populate("senderId", "fullName profilePic")
             .sort({ createdAt: 1 })
             .skip(skip)

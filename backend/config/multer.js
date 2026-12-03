@@ -1,22 +1,45 @@
 import multer from "multer";
+import { maxFileSizes } from "../lib/helpers";
 
 const storage = multer.memoryStorage();
 
-const allowedMimeType = "image";
+// Allowed MIME types for messaging (images, videos, documents)
+const allowedMimeTypes = [
+    // Images
+    "image/png",
+    "image/jpeg",
+    "image/jpg",
+    "image/gif",
+    "image/webp",
+    // Videos
+    "video/mp4",
+    "video/webm",
+    "video/quicktime",
+    "video/x-msvideo",
+    // Files
+    "application/pdf",
+    "application/zip",
+    "application/msword",
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+];
+
+const fileFilter = (req, file, cb) => {
+    if (!allowedMimeTypes.includes(file.mimetype)) {
+        const error = new Error("Unsupported file type");
+        error.statusCode = 400;
+        return cb(error, false);
+    }
+    cb(null, true);
+};
+
+const limits = {
+    fileSize: maxFileSizes.video
+};
 
 const upload = multer({
     storage,
-    fileFilter: (req, file, cb) => {
-        if (!file.mimetype.startsWith(allowedMimeType)) {
-            const error = new Error("Only image files are allowed");
-            error.statusCode = 400;
-
-            return cb(error, false);
-        }
-
-        cb(null, true);
-    },
-    limits: { fileSize: 5 * 1024 * 1024 } // 5 MB
+    fileFilter,
+    limits
 });
 
 export default upload;
