@@ -139,6 +139,10 @@ export default function Navbar() {
                 {/* ---- Right: Auth actions ---- */}
                 <div className="flex items-center gap-3">
                     <Show when="signed-in">
+                        <Link to="/inbox" className="hidden sm:block">
+                            <Button size="lg" variant="ghost">Inbox</Button>
+                        </Link>
+
                         <Link to="/dashboard" className="hidden sm:block">
                             <Button size="lg">Dashboard</Button>
                         </Link>

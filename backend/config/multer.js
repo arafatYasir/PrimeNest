@@ -1,5 +1,5 @@
 import multer from "multer";
-import { maxFileSizes } from "../lib/helpers";
+import { maxFileSizes } from "../lib/helpers.js";
 
 const storage = multer.memoryStorage();
 
