@@ -1,19 +1,21 @@
-import { Route, Routes } from "react-router"
-import { useInitAuth } from "./stores/useAuthStore"
-import RootLayout from "./layouts/RootLayout"
-import HomePage from "./pages/HomePage"
-import PropertiesPage from "./pages/PropertiesPage"
-import ContactPage from "./pages/ContactPage"
-import AboutPage from "./pages/AboutPage"
-import { Toaster } from "@/components/ui/sonner"
-import PropertyDetailsPage from "./pages/PropertyDetailsPage"
-import DashboardOverviewPage from "./pages/DashboardOverviewPage"
-import DashboardPropertiesPage from "./pages/DashboardPropertiesPage"
-import DashboardLayout from "./layouts/DashboardLayout"
-import DashboardSavedPage from "./pages/DashboardSavedPage"
-import DashboardProfilePage from "./pages/DashboardProfilePage"
-import DashboardAddPropertyPage from "./pages/DashboardAddPropertyPage"
-import DashboardPendingPropertiesPage from "./pages/DashboardPendingPropertiesPage"
+import RootLayout from "@/layouts/RootLayout";
+import { Route, Routes } from "react-router";
+import { useInitAuth } from "./stores/useAuthStore";
+import HomePage from "./pages/HomePage";
+import PropertiesPage from "./pages/PropertiesPage";
+import ContactPage from "./pages/ContactPage";
+import AboutPage from "./pages/AboutPage";
+import { Toaster } from "@/components/ui/sonner";
+import PropertyDetailsPage from "./pages/PropertyDetailsPage";
+import DashboardOverviewPage from "./pages/DashboardOverviewPage";
+import DashboardPropertiesPage from "./pages/DashboardPropertiesPage";
+import DashboardLayout from "./layouts/DashboardLayout";
+import DashboardSavedPage from "./pages/DashboardSavedPage";
+import DashboardProfilePage from "./pages/DashboardProfilePage";
+import DashboardAddPropertyPage from "./pages/DashboardAddPropertyPage";
+import DashboardPendingPropertiesPage from "./pages/DashboardPendingPropertiesPage";
+import InboxLayout from "./layouts/InboxLayout";
+import InboxPage from "./pages/InboxPage";
 
 const App = () => {
   // Initialize user authentication
@@ -23,12 +25,18 @@ const App = () => {
     <>
       {/* ---- Routes ---- */}
       <Routes>
+        {/* ---- Non Authorized Routes ---- */}
         <Route path="/" element={<RootLayout />}>
           <Route index element={<HomePage />} />
           <Route path="/properties" element={<PropertiesPage />} />
           <Route path="/properties/:id" element={<PropertyDetailsPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/about" element={<AboutPage />} />
+        </Route>
+
+        {/* ---- Authorized Routes ---- */}
+        <Route path="/inbox" element={<InboxLayout />}>
+          <Route index element={<InboxPage />} />
         </Route>
 
         <Route path="/dashboard" element={<DashboardLayout />}>
