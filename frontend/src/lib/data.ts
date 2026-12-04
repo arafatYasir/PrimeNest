@@ -221,3 +221,7 @@ export const SUGGESTED_FEATURES = [
     "Pet Friendly",
     "High-Speed Internet",
 ];
+
+export const inboxTabs = [
+    "all", "unread", "favourites"
+];

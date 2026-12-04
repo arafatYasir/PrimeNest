@@ -140,3 +140,9 @@ export interface Conversation {
     createdAt: string;
     updatedAt: string;
 }
+
+export interface ParticipantPreview {
+    _id: string;
+    fullName: string;
+    profilePic?: string;
+}
