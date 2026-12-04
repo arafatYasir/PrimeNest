@@ -59,7 +59,7 @@ const InboxPage = () => {
                     isLoading={isLoading}
                     isError={isError}
                     errorMessage={
-                        error instanceof Error ? error.message : null
+                        error instanceof Error ? error.message : undefined
                     }
                     onSelectConversation={handleSelectConversation}
                     onRetry={() => {
