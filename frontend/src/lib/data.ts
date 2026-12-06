@@ -4,6 +4,7 @@ export const navItems = [
     { label: "Browse Properties", to: "/properties" },
     { label: "About Us", to: "/about" },
     { label: "Contact", to: "/contact" },
+    { label: "Inbox", to: "/inbox", onlyMobile: true}
 ];
 
 export const FEATURES = [
