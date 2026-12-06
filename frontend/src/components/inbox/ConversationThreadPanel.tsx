@@ -3,6 +3,7 @@ import {
     ArrowLeft,
     Paperclip,
     Send,
+    Smile,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -43,7 +44,9 @@ const ConversationThreadPanel = ({
                     Select a conversation from the list to view messages and coordinate with property agents.
                 </p>
                 <Button
-                    className="mt-8 rounded-xl px-6 font-semibold shadow-sm transition-all hover:shadow-md"
+                    className="mt-8"
+                    size="lg"
+                    variant="secondary"
                     render={<Link to="/properties" />}
                 >
                     Explore Properties
@@ -146,43 +149,47 @@ const ConversationThreadPanel = ({
             </div>
 
             {/* ---- Composer Bar ---- */}
-            <div className="border-t border-border bg-card/50 p-4 backdrop-blur-sm sm:px-6">
-                <div className="mx-auto flex max-w-4xl flex-col gap-3">
-                    <div className="flex items-end gap-3">
-                        <Button
-                            type="button"
-                            variant="ghost"
-                            size="icon"
-                            aria-label="Attach file"
-                            className="size-11 shrink-0 rounded-xl text-text-secondary hover:bg-section hover:text-primary"
-                        >
-                            <Paperclip className="size-5" />
-                        </Button>
-
-                        <div className="relative flex-1">
-                            <Textarea
-                                placeholder={`Message ${other.fullName}...`}
-                                aria-label={`Message ${other.fullName}`}
-                                rows={1}
-                                className="min-h-[44px] w-full resize-none overflow-y-auto rounded-2xl border-border/60 bg-section/50! py-3 text-base sm:text-sm transition-all focus-visible:ring-secondary focus-visible:ring-offset-0"
-                            />
+            <div className="border-t border-border bg-card p-4 backdrop-blur-sm sm:px-6">
+                <div className="border rounded-lg flex flex-col">
+                    <Textarea
+                        placeholder={`Message ${other.fullName}...`}
+                        aria-label={`Message ${other.fullName}`}
+                        rows={1}
+                        className="w-full resize-none py-3 text-sm border-0 rounded-none"
+                    />
+                    <div className="flex justify-between bg-background/50 p-1">
+                        <div className="flex items-center">
+                            <Button
+                                variant="ghost"
+                                size="icon-lg"
+                                aria-label="Attach file"
+                                className="rounded-full size-10"
+                            >
+                                <Paperclip className="size-5" />
+                            </Button>
+                            <Button
+                                variant="ghost"
+                                size="icon-lg"
+                                aria-label="Add emoji"
+                                className="rounded-full size-10"
+                            >
+                                <Smile className="size-5" />
+                            </Button>
                         </div>
 
-                        <Button
-                            type="button"
-                            size="icon"
-                            aria-label="Send message"
-                            className={cn(
-                                "size-11 shrink-0 rounded-xl shadow-lg transition-all active:scale-95",
-                            )}
-                        >
-                            <Send className="size-5" />
-                        </Button>
+                        <div>
+                            <Button
+                                variant="secondary"
+                                size="icon-lg"
+                                aria-label="Send message"
+                                disabled
+                                className="size-10 shrink-0 rounded-full transition-all active:scale-95"
+                            >
+                                <Send className="size-5" />
+                            </Button>   
+                        </div>
                     </div>
                 </div>
-                <p className="mt-2 text-center text-[10px] font-medium text-text-secondary/60">
-                    Press Enter to send, Shift + Enter for new line
-                </p>
             </div>
         </section>
     );

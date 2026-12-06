@@ -70,7 +70,7 @@ const ConversationListPanel = ({
             className="flex h-full w-full shrink-0 flex-col border-r border-border bg-card md:w-85 lg:w-95"
         >
             {/* ---- Header ---- */}
-            <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3.5">
+            <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-4.5">
                 <div className="flex items-center gap-2.5">
                     <Button
                         type="button"
@@ -126,7 +126,7 @@ const ConversationListPanel = ({
                             <TabsTrigger
                                 key={tab}
                                 value={tab}
-                                className="rounded-lg text-xs font-medium capitalize data-[state=active]:bg-card data-[state=active]:text-primary data-[state=active]:shadow-xs"
+                                className="text-xs font-medium capitalize data-active:bg-secondary"
                             >
                                 {tab}
                             </TabsTrigger>
