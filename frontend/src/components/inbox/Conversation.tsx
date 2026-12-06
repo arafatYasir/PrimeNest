@@ -5,7 +5,7 @@ interface ConversationProps {
     conversation: ConversationType;
     onSelectConversation: (conversationId: string) => void;
     currentUserId: string;
-    selectedId: string;
+    selectedId: string | null;
 }
 
 const Conversation = ({ conversation, onSelectConversation, currentUserId, selectedId }: ConversationProps) => {
