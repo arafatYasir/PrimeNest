@@ -10,7 +10,7 @@ import Conversation from "./Conversation";
 
 interface ConversationListPanelProps {
     conversations: ConversationType[];
-    currentUserId?: string;
+    currentUserId: string;
     selectedId: string | null;
     isLoading: boolean;
     isError: boolean;

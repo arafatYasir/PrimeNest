@@ -54,7 +54,7 @@ const InboxPage = () => {
             >
                 <ConversationListPanel
                     conversations={conversations}
-                    currentUserId={user?._id}
+                    currentUserId={user._id}
                     selectedId={selectedConversation?._id ?? null}
                     isLoading={isLoading}
                     isError={isError}
@@ -78,7 +78,7 @@ const InboxPage = () => {
             >
                 <ConversationThreadPanel
                     conversation={selectedConversation}
-                    currentUserId={user?._id}
+                    currentUserId={user._id}
                     onBack={handleBackToList}
                 />
             </div>
