@@ -80,7 +80,7 @@ export default function Navbar() {
                             {/* ---- Action Buttons ---- */}
                             <div className="px-4 sm:hidden">
                                 <Show when="signed-in">
-                                    <SheetClose className="w-full">
+                                    <SheetClose className="w-full mt-2">
                                         <Button size="lg" className="w-full">
                                             <Link to="/dashboard">
                                                 Dashboard
@@ -115,7 +115,8 @@ export default function Navbar() {
                                     className={({ isActive }) =>
                                         cn(
                                             "group relative text-sm font-medium text-text-secondary transition-colors duration-200 hover:text-primary",
-                                            isActive && "text-primary"
+                                            isActive && "text-primary",
+                                            item.onlyMobile && "hidden"
                                         )
                                     }
                                 >
