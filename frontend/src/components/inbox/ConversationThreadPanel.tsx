@@ -1,6 +1,5 @@
 import { Link } from "react-router";
 import {
-    ArrowLeft,
     Paperclip,
     SendHorizontal,
     Smile,
@@ -16,6 +15,7 @@ import {
     formatRelativeTime,
 } from "@/lib/utils";
 import type { ConversationType } from "@/types/global";
+import ConversationThreadHeader from "./ConversationThreadHeader";
 
 interface ConversationThreadPanelProps {
     conversation: ConversationType | null;
@@ -62,49 +62,16 @@ const ConversationThreadPanel = ({
         height: 100,
         quality: "auto",
         format: "auto"
-    })
+    });
 
     return (
         <section className="flex h-full min-w-0 flex-1 flex-col bg-background">
             {/* ---- Thread Header ---- */}
-            <header className="z-10 flex flex-col border-b bg-card">
-                <div className="flex items-center justify-between gap-3 px-4 py-3 sm:px-6">
-                    <div className="flex min-w-0 items-center gap-3">
-                        <Button
-                            onClick={onBack}
-                            aria-label="Back to conversations"
-                            variant="outline"
-                            size="icon"
-                            className="md:hidden"
-                        >
-                            <ArrowLeft className="size-4" />
-                        </Button>
-
-                        <div className="relative">
-                            {other.profilePic ? (
-                                <img
-                                    src={otherImageUrl}
-                                    alt={other.fullName}
-                                    className="size-10 shrink-0 rounded-full border border-border object-cover"
-                                />
-                            ) : (
-                                <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 font-heading text-sm font-semibold text-primary">
-                                    {getInitials(other.fullName)}
-                                </div>
-                            )}
-                        </div>
-
-                        <div className="min-w-0">
-                            <h2 className="truncate font-heading text-sm font-bold text-primary sm:text-base">
-                                {other.fullName}
-                            </h2>
-                            <p className="text-xs font-medium text-text-secondary">
-                                Online
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </header>
+            <ConversationThreadHeader
+                onBack={onBack}
+                otherParticipant={other}
+                otherImageUrl={otherImageUrl}
+            />
 
             {/* ---- Messages Area ---- */}
             <div className="flex-1 overflow-y-auto px-4 py-5 sm:px-6">
