@@ -124,11 +124,7 @@ export interface SellerInfo {
 
 export interface ConversationType {
     _id: string;
-    participants: {
-        _id: string;
-        fullName: string;
-        profilePic: string;
-    }[];
+    participants: ParticipantPreview[];
     participantHash: string;
     propertyId: string;
     lastMessage?: {
@@ -144,5 +140,9 @@ export interface ConversationType {
 export interface ParticipantPreview {
     _id: string;
     fullName: string;
+    email: string;
+    phone?: string;
     profilePic?: string;
+    bio?: string;
+    createdAt: string;
 }

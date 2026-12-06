@@ -26,7 +26,7 @@ const InboxPage = () => {
         queryFn: async ({ signal }) => {
             const token = await getToken();
             return fetchConversations(token ?? "", 1, 50, signal);
-        },
+        }
     });
 
     const conversations: ConversationType[] = data?.data ?? [];

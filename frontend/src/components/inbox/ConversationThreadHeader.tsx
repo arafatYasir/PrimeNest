@@ -1,6 +1,8 @@
+import { useState } from "react";
 import { ArrowLeft, Info } from "lucide-react";
 import { Button } from "../ui/button"
 import { getInitials } from "@/lib/utils";
+import ParticipantInfoSheet from "./ParticipantInfoSheet";
 import type { ParticipantPreview } from "@/types/global";
 
 interface ConversationThreadHeaderProps {
@@ -10,6 +12,8 @@ interface ConversationThreadHeaderProps {
 }
 
 const ConversationThreadHeader = ({ onBack, otherParticipant: other, otherImageUrl }: ConversationThreadHeaderProps) => {
+    const [isInfoOpen, setIsInfoOpen] = useState(false);
+
     return (
         <div className="z-10 flex flex-col border-b bg-card">
             <div className="flex items-center justify-between gap-3 px-4 py-3 sm:px-6">
@@ -52,10 +56,17 @@ const ConversationThreadHeader = ({ onBack, otherParticipant: other, otherImageU
                     size="icon-lg"
                     className="size-10 rounded-full"
                     aria-label="Info"
+                    onClick={() => setIsInfoOpen(true)}
                 >
                     <Info className="size-5" />
                 </Button>
             </div>
+            
+            <ParticipantInfoSheet
+                open={isInfoOpen}
+                onOpenChange={setIsInfoOpen}
+                participant={other}
+            />
         </div>
     )
 }

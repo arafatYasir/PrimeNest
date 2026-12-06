@@ -148,7 +148,7 @@ export function getOtherParticipant(
   currentUserId: string
 ): ParticipantPreview {
   const other = conversation.participants.find(
-    (participant: ParticipantPreview) => participant._id !== currentUserId
+    (participant) => participant._id !== currentUserId
   );
 
   return (
@@ -156,6 +156,8 @@ export function getOtherParticipant(
     conversation.participants[0] ?? {
       _id: "unknown",
       fullName: "PrimeNest User",
+      email: "",
+      createdAt: "",
     }
   );
 }
