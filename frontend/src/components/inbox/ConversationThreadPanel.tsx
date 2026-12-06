@@ -2,15 +2,15 @@ import { ArrowLeft, Paperclip, Send, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { cn, formatRelativeTime, getOptimizedImageUrl } from "@/lib/utils";
-import type { Conversation } from "@/types/global";
+import type { ConversationType } from "@/types/global";
 import {
     getInitials,
     getOtherParticipant,
 } from "../../lib/utils";
 
 interface ConversationThreadPanelProps {
-    conversation: Conversation | null;
-    currentUserId?: string;
+    conversation: ConversationType | null;
+    currentUserId: string;
     onBack: () => void;
 }
 

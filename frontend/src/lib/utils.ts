@@ -1,7 +1,7 @@
 import { clsx, type ClassValue } from "clsx"
 import { Activity, Bell, CheckCircle2, FileSpreadsheet, Home, MessageSquare, Trash2, User, UserCheck, XCircle } from "lucide-react";
 import { twMerge } from "tailwind-merge"
-import type { Conversation, ParticipantPreview } from "@/types/global";
+import type { ConversationType, ParticipantPreview } from "@/types/global";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
@@ -128,13 +128,13 @@ export function formatRelativeTime(dateString: string): string {
 
   const diffInDays = Math.floor(diffInHours / 24);
   if (diffInDays < 7) return `${diffInDays}d ago`;
-  
+
   return date.toLocaleDateString("en-US", { month: "short", day: "numeric" });
 }
 
 export function getOptimizedImageUrl(
   url?: string | null,
-  { width = 350, height = 260, quality = "auto", format = "auto"} = {}
+  { width = 350, height = 260, quality = "auto", format = "auto" } = {}
 ): string {
   if (!url || !url.includes("res.cloudinary.com")) return url || "";
 
@@ -144,27 +144,27 @@ export function getOptimizedImageUrl(
 }
 
 export function getOtherParticipant(
-    conversation: Conversation,
-    currentUserId?: string
+  conversation: ConversationType,
+  currentUserId: string
 ): ParticipantPreview {
-    const other = conversation.participants.find(
-        (participant) => participant._id !== currentUserId
-    );
-    
-    return (
-        other ??
-        conversation.participants[0] ?? {
-            _id: "unknown",
-            fullName: "PrimeNest User",
-        }
-    );
+  const other = conversation.participants.find(
+    (participant: ParticipantPreview) => participant._id !== currentUserId
+  );
+
+  return (
+    other ??
+    conversation.participants[0] ?? {
+      _id: "unknown",
+      fullName: "PrimeNest User",
+    }
+  );
 }
 
 export function getInitials(name: string): string {
-    const parts = name.trim().split(/\s+/).filter(Boolean);
+  const parts = name.trim().split(/\s+/).filter(Boolean);
 
-    if (parts.length === 0) return "PN";
-    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  if (parts.length === 0) return "PN";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
 
-    return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
 }
