@@ -122,7 +122,7 @@ export interface SellerInfo {
     updatedAt: string;
 }
 
-export interface Conversation {
+export interface ConversationType {
     _id: string;
     participants: {
         _id: string;
