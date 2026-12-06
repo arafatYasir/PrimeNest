@@ -39,7 +39,7 @@ const InboxPage = () => {
     };
 
     const handleBackToList = () => {
-        setSearchParams({});
+        setSearchParams({}, { replace: true });
     };
 
     return (
