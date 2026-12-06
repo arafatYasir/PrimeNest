@@ -3,7 +3,7 @@ import { useAuth } from "@clerk/react";
 import { useQuery } from "@tanstack/react-query";
 import { fetchConversations } from "@/lib/apiCalls";
 import { useAuthStore } from "@/stores/useAuthStore";
-import type { Conversation } from "@/types/global";
+import type { ConversationType } from "@/types/global";
 import ConversationListPanel from "@/components/inbox/ConversationListPanel";
 import ConversationThreadPanel from "@/components/inbox/ConversationThreadPanel";
 
@@ -29,7 +29,7 @@ const InboxPage = () => {
         },
     });
 
-    const conversations: Conversation[] = data?.data ?? [];
+    const conversations: ConversationType[] = data?.data ?? [];
 
     const selectedConversation =
         conversations.find((conv) => conv._id === selectedId) ?? null;
