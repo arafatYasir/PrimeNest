@@ -35,9 +35,9 @@ const ParticipantInfoSheet = ({ open, onOpenChange, participant }: ParticipantIn
         <Sheet open={open} onOpenChange={onOpenChange}>
             <SheetContent
                 side="right"
-                className="w-full xs:max-w-[340px] sm:max-w-md p-0 z-999 flex flex-col h-full bg-card"
+                className="w-full! xs:max-w-[340px] sm:max-w-md p-0 z-999 bg-card"
             >
-                <SheetHeader className="border-b border-border p-5 shrink-0">
+                <SheetHeader className="shrink-0 border-b border-border p-5 pr-12">
                     <SheetTitle className="text-base font-bold text-text">
                         Participant Details
                     </SheetTitle>
@@ -46,22 +46,24 @@ const ParticipantInfoSheet = ({ open, onOpenChange, participant }: ParticipantIn
                     </SheetDescription>
                 </SheetHeader>
 
-                <div className="flex shrink-0 flex-col items-center gap-1.5 p-5">
+                <div className="flex shrink-0 flex-col items-center gap-2 p-5">
                     {participant.profilePic ? (
                         <img
                             src={avatarUrl}
                             alt={participant.fullName}
-                            className="size-16 shrink-0 rounded-full border border-border object-cover sm:size-20"
+                            className="size-16 shrink-0 rounded-full border border-border bg-section object-cover sm:size-20"
                         />
                     ) : (
                         <div className="flex size-16 shrink-0 items-center justify-center rounded-full bg-primary/10 font-heading text-xl font-semibold text-primary sm:size-20 sm:text-2xl">
                             {getInitials(participant.fullName)}
                         </div>
                     )}
-                    <p className="font-heading text-lg font-bold text-primary">
-                        {participant.fullName}
-                    </p>
-                    <p className="text-xs text-text-secondary">{participant.email}</p>
+                    <div className="flex flex-col items-center gap-0.5">
+                        <p className="max-w-full truncate font-heading text-lg font-bold text-primary">
+                            {participant.fullName}
+                        </p>
+                        <p className="max-w-full truncate text-xs text-text-secondary">{participant.email}</p>
+                    </div>
                 </div>
 
                 <div className="flex-1 overflow-y-auto p-5 space-y-4">

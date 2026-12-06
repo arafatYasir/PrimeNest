@@ -18,7 +18,7 @@ const ParticipantInfoDetail = ({
             {icon}
         </div>
         <div className="min-w-0 flex-1">
-            <p className="text-xs font-bold uppercase tracking-wider text-text-secondary">
+            <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-text-secondary">
                 {label}
             </p>
             {value ? (
