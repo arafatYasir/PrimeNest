@@ -2,7 +2,7 @@ import { Link } from "react-router";
 import {
     ArrowLeft,
     Paperclip,
-    Send,
+    SendHorizontal,
     Smile,
 } from "lucide-react";
 
@@ -185,7 +185,7 @@ const ConversationThreadPanel = ({
                                 disabled
                                 className="size-10 shrink-0 rounded-full transition-all active:scale-95"
                             >
-                                <Send className="size-5" />
+                                <SendHorizontal className="size-5" />
                             </Button>   
                         </div>
                     </div>
