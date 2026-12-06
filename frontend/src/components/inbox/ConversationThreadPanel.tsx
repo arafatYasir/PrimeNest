@@ -23,7 +23,6 @@ interface ConversationThreadPanelProps {
     onBack: () => void;
 }
 
-
 const ConversationThreadPanel = ({
     conversation,
     currentUserId,
@@ -68,7 +67,7 @@ const ConversationThreadPanel = ({
     return (
         <section className="flex h-full min-w-0 flex-1 flex-col bg-background">
             {/* ---- Thread Header ---- */}
-            <header className="z-10 flex flex-col border-b border-border bg-card/80 backdrop-blur-md">
+            <header className="z-10 flex flex-col border-b bg-card">
                 <div className="flex items-center justify-between gap-3 px-4 py-3 sm:px-6">
                     <div className="flex min-w-0 items-center gap-3">
                         <Button
@@ -111,12 +110,25 @@ const ConversationThreadPanel = ({
             <div className="flex-1 overflow-y-auto px-4 py-5 sm:px-6">
                 {!lastMessage ? (
                     <div className="flex h-full flex-col items-center justify-center text-center">
-                        <div className="max-w-sm rounded-2xl border border-border bg-card px-6 py-5 shadow-xs">
-                            <p className="font-heading text-sm font-semibold text-primary">
-                                Start a conversation with {other.fullName}
-                            </p>
-                            <p className="mt-1.5 text-xs leading-relaxed text-text-secondary">
-                                Ask about property availability, schedule a viewing, or discuss next steps below.
+                        <div className="flex w-full max-w-[320px] flex-col items-center rounded-2xl border border-dashed border-border/60 bg-section/50 px-8 py-10">
+                            <div className="flex size-14 items-center justify-center rounded-full bg-primary/10 ring-1 ring-inset ring-border/40">
+                                {other.profilePic ? (
+                                    <img
+                                        src={otherImageUrl}
+                                        alt={other.fullName}
+                                        className="size-full rounded-full object-cover"
+                                    />
+                                ) : (
+                                    <span className="font-heading text-lg font-bold text-primary">
+                                        {getInitials(other.fullName)}
+                                    </span>
+                                )}
+                            </div>
+                            <h3 className="mt-6 font-heading text-base font-bold tracking-tight text-primary">
+                                Start the conversation
+                            </h3>
+                            <p className="mt-2 text-sm leading-relaxed text-text-secondary">
+                                Ask about availability, request a viewing, or discuss next steps.
                             </p>
                         </div>
                     </div>
@@ -149,7 +161,7 @@ const ConversationThreadPanel = ({
             </div>
 
             {/* ---- Composer Bar ---- */}
-            <div className="border-t border-border bg-card p-4 backdrop-blur-sm sm:px-6">
+            <div className="border-t bg-card p-4 sm:px-6">
                 <div className="border rounded-lg flex flex-col">
                     <Textarea
                         placeholder={`Message ${other.fullName}...`}
