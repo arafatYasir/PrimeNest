@@ -10,6 +10,7 @@ import ConversationThreadPanel from "@/components/inbox/ConversationThreadPanel"
 const InboxPage = () => {
     const user = useAuthStore((state) => state.user);
     const { getToken } = useAuth();
+    
     const [searchParams, setSearchParams] = useSearchParams();
 
     const selectedId = searchParams.get("conversationId");

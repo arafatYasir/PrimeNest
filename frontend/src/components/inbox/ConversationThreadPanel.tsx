@@ -1,12 +1,5 @@
 import { Link } from "react-router";
-import {
-    Paperclip,
-    SendHorizontal,
-    Smile,
-} from "lucide-react";
-
 import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
 import {
     cn,
     getOptimizedImageUrl,
@@ -16,6 +9,7 @@ import {
 } from "@/lib/utils";
 import type { ConversationType } from "@/types/global";
 import ConversationThreadHeader from "./ConversationThreadHeader";
+import ConversationComposer from "./ConversationComposer";
 
 interface ConversationThreadPanelProps {
     conversation: ConversationType | null;
@@ -128,48 +122,7 @@ const ConversationThreadPanel = ({
             </div>
 
             {/* ---- Composer Bar ---- */}
-            <div className="border-t bg-card p-4 sm:px-6">
-                <div className="border rounded-lg flex flex-col">
-                    <Textarea
-                        placeholder={`Message ${other.fullName}...`}
-                        aria-label={`Message ${other.fullName}`}
-                        rows={1}
-                        className="w-full resize-none py-3 text-sm border-0 rounded-none"
-                    />
-                    <div className="flex justify-between bg-background/50 p-1">
-                        <div className="flex items-center">
-                            <Button
-                                variant="ghost"
-                                size="icon-lg"
-                                aria-label="Attach file"
-                                className="rounded-full size-10"
-                            >
-                                <Paperclip className="size-5" />
-                            </Button>
-                            <Button
-                                variant="ghost"
-                                size="icon-lg"
-                                aria-label="Add emoji"
-                                className="rounded-full size-10"
-                            >
-                                <Smile className="size-5" />
-                            </Button>
-                        </div>
-
-                        <div>
-                            <Button
-                                variant="secondary"
-                                size="icon-lg"
-                                aria-label="Send message"
-                                disabled
-                                className="size-10 shrink-0 rounded-full transition-all active:scale-95"
-                            >
-                                <SendHorizontal className="size-5" />
-                            </Button>   
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <ConversationComposer conversation={conversation} currentUserId={currentUserId} />
         </section>
     );
 };

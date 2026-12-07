@@ -1,11 +1,25 @@
 import * as z from "zod";
 
+// Contact Form Schema
+export const contactSchema = z.object({
+    fullName: z.string().trim().min(1, "Full name is required.").min(3, "Full name must be at least 3 characters."),
+    email: z.string().trim().min(1, "Email address is required.").email("Please enter a valid email address."),
+    phone: z.string().regex(
+        /^[\d\s+().-]{10,15}$/,
+        "Phone number must be 10-15 characters (digits, spaces, dashes, parentheses, dots, plus sign only)"
+    ),
+    subject: z.string().trim().min(1, "Subject is required.").min(3, "Subject must be at least 3 characters."),
+    message: z.string().trim().min(1, "Message is required.").min(10, "Message must be at least 10 characters.")
+});
+
+export type ContactFormValues = z.infer<typeof contactSchema>;
+
 // User Agent Profile Schema
 export const profileSchema = z.object({
     fullName: z.string().trim().min(3, "Full name must be at least 3 characters."),
     email: z.string().trim().email("Invalid email address"),
     phone: z.string().trim().regex(
-        /^[\d\s\-+()\.]{10,15}$/,
+        /^[\d\s+().-]{10,15}$/,
         "Phone number must be 10-15 characters (digits, spaces, dashes, parentheses, dots, plus sign only)"
     ),
     bio: z.string().trim().min(80, "Bio must be at least 80 characters long."),
@@ -13,6 +27,7 @@ export const profileSchema = z.object({
 });
 export type ProfileFormValues = z.infer<typeof profileSchema>;
 
+// Property Schema
 export const propertySchema = z.object({
     title: z.string().trim().min(10, "Title must be at least 10 characters"),
     description: z.string().trim().min(100, "Description must be at least 100 characters"),
@@ -37,3 +52,9 @@ export const propertyEditSchema = propertySchema.extend({
     images: z.array(z.file()).optional(),
 });
 export type PropertyEditFormValues = z.infer<typeof propertyEditSchema>;
+
+// Inbox Message Schema
+export const messageSchema = z.object({
+    text: z.string()
+});
+export type Message = z.infer<typeof messageSchema>;

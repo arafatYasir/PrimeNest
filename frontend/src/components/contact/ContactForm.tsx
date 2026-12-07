@@ -4,23 +4,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { LoaderCircle, Send } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
-import * as z from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { cn } from "@/lib/utils";
-
-const contactSchema = z.object({
-    fullName: z.string().trim().min(1, "Full name is required.").min(3, "Full name must be at least 3 characters."),
-    email: z.string().trim().min(1, "Email address is required.").email("Please enter a valid email address."),
-    phone: z.string().regex(
-        /^[\d\s\-+()\.]{10,15}$/,
-        "Phone number must be 10-15 characters (digits, spaces, dashes, parentheses, dots, plus sign only)"
-    ),
-    subject: z.string().trim().min(1, "Subject is required.").min(3, "Subject must be at least 3 characters."),
-    message: z.string().trim().min(1, "Message is required.").min(10, "Message must be at least 10 characters.")
-});
-
-type ContactFormValues = z.infer<typeof contactSchema>;
+import { contactSchema, type ContactFormValues } from "@/lib/validations";
 
 const ContactForm = () => {
     const { register, handleSubmit, reset, formState: { errors } } = useForm<ContactFormValues>({
@@ -61,7 +48,7 @@ const ContactForm = () => {
                     className: "text-error!"
                 });
             }
-        } catch (e: any) {
+        } catch (e) {
             console.error("Contact form error: ", e.message);
         } finally {
             setLoading(false);

@@ -6,11 +6,11 @@ import { getFileTypeCategory, maxFileSizes } from "../lib/helpers.js";
 export async function createMessage(req, res, next) {
     try {
         const userId = req.user._id;
-        const { conversationId } = req.params;
-        const { textContent } = req.body;
+        const { id: conversationId } = req.params;
+        const { text } = req.body;
 
         // Validate if text or file is present
-        if (!textContent.trim() && !req.file) {
+        if (!text.trim() && !req.file) {
             const error = new Error("The message is empty!");
             error.statusCode = 400;
 
@@ -32,7 +32,7 @@ export async function createMessage(req, res, next) {
         let messageData = {
             conversationId,
             senderId: userId,
-            textContent: textContent || null
+            text: text || null
         };
 
         // Handle file upload if present
@@ -75,12 +75,12 @@ export async function createMessage(req, res, next) {
         await Conversation.findByIdAndUpdate(conversationId, {
             $set: {
                 lastMessage: {
-                    text: message.textContent || message.fileName,
+                    text: message.text || message.fileName,
                     senderId: userId,
                     createdAt: message.createdAt
-                },
-                $inc: { unreadCount: 1 } // Increment for other participant
-            }
+                }
+            },
+            $inc: { unreadCount: 1 } // Increment for other participant
         });
 
         return res.status(200).json({
