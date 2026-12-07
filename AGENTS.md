@@ -6,6 +6,7 @@
 - `backend/` — Express 5 + Mongoose ESM API. Clerk auth, Cloudinary uploads, Socket.io.
 - No root `package.json` or workspace. Run npm commands inside each app; each has its own `package-lock.json` and `node_modules`.
 - No tests, test runner, migrations, or codegen. Mongoose models in `backend/models/` are the schema source of truth.
+- Design system documented in `DESIGN.md` (colors, typography, theme tokens).
 
 ## Commands
 
@@ -50,6 +51,7 @@ npm start            # node index.js
 - `@/` maps to `frontend/src`.
 - `verbatimModuleSyntax`, `erasableSyntaxOnly`, and `noUnused*` are enabled: use `import type`, avoid TS enums/namespaces/parameter properties, and remove unused vars or the build fails.
 - Tailwind v4 has no config file. Theme tokens live in `src/index.css` under `@theme inline`; use semantic classes (`bg-primary`, `text-text-secondary`, `bg-section`, `text-success`, etc.) and the custom `xs` breakpoint instead of raw hex colors.
+- React Compiler enabled: avoid manual memoization unless absolutely necessary.
 - UI primitives are shadcn `base-mira` built on `@base-ui/react`, not Radix. Triggers use the `render` prop rather than `asChild`. App code uses `lucide-react`; Hugeicons appear inside `components/ui` primitives.
 - Some component folders contain spaces: `components/dashboard/add property/`, `components/property details/`, `components/dashboard/pending properties/`, and `components/dashboard/properties/edit property/`. Quote paths in shell commands.
 - Auth and socket lifecycle are centralized in `useInitAuth()` (`stores/useAuthStore.ts`) and the singleton in `lib/socket.ts`. Do not create extra socket clients; set `socket.auth = { token }` before connect/reconnect.
@@ -61,3 +63,4 @@ npm start            # node index.js
 - README claims Stripe, proposals, and transactions, but there is no Stripe dependency, no transactions route/page (`/dashboard/transactions` is a dead sidebar link), and proposals have only a model plus placeholder UI.
 - Chat is not end-to-end: conversations can be created and listed, but there is no messages API and no socket send/receive events. `DashboardInboxChat` is a UI placeholder.
 - Public `GET /properties` only excludes `Rejected`, so `Pending` listings are visible despite the README saying approval gates visibility. `GET /properties/featured` returns only `Available`.
+- Backend lacks lint/typecheck/test scripts; frontend has comprehensive tooling.

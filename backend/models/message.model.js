@@ -12,7 +12,7 @@ const messageSchema = new Schema(
             ref: "User",
             required: true
         },
-        textContent: {
+        text: {
             type: String
         },
         mediaContent: {

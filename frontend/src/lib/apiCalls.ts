@@ -1,4 +1,5 @@
 import type { AllPropertiesParams } from "@/types/global";
+import type { Message } from "./validations";
 
 export const fetchAllProperties = async ({
     page = 1,
@@ -380,6 +381,25 @@ export const fetchConversations = async (token: string, page: number, limit: num
 
     if (!data.success) {
         throw new Error(data.message || "Failed to load conversations");
+    }
+
+    return data;
+}
+
+export const sendMessage = async (token: string, conversationId: string, message: Message) => {
+    const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/conversations/${conversationId}/messages`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify(message)
+    });
+
+    const data = await res.json();
+
+    if (!data.success) {
+        throw new Error(data.message || "Failed to send new message");
     }
 
     return data;
