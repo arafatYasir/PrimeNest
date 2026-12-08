@@ -35,7 +35,7 @@ const ParticipantInfoSheet = ({ open, onOpenChange, participant }: ParticipantIn
         <Sheet open={open} onOpenChange={onOpenChange}>
             <SheetContent
                 side="right"
-                className="w-full! xs:max-w-[340px] sm:max-w-md p-0 z-999 bg-card"
+                className="w-full! data-[side=right]:sm:max-w-full! data-[side=right]:md:max-w-sm! p-0 z-999 bg-card"
             >
                 <SheetHeader className="shrink-0 border-b border-border p-5 pr-12">
                     <SheetTitle className="text-base font-bold text-text">
