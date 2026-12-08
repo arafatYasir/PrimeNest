@@ -48,8 +48,9 @@ const ContactForm = () => {
                     className: "text-error!"
                 });
             }
-        } catch (e) {
-            console.error("Contact form error: ", e.message);
+        } catch (e: unknown) {
+            const message = e instanceof Error ? e.message : String(e);
+            console.error("Contact form error: ", message);
         } finally {
             setLoading(false);
         }
