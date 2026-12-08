@@ -1,8 +1,12 @@
 import { getMessages } from "@/lib/apiCalls";
-import { cn, formatRelativeTime, getInitials } from "@/lib/utils"
-import type { ConversationType, Message, ParticipantPreview } from "@/types/global";
+import { getInitials } from "@/lib/utils";
+import type { ConversationType, Message as MessageData, ParticipantPreview } from "@/types/global";
 import { useAuth } from "@clerk/react";
 import { useQuery } from "@tanstack/react-query";
+import { AlertCircle } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import Message from "./Message";
+import MessageListSkeleton from "./MessageListSkeleton";
 
 interface ConversationMessagesProps {
     otherImageUrl: string;
@@ -16,7 +20,7 @@ const ConversationMessages = ({ otherImageUrl, other, currentUserId, conversatio
     const { getToken } = useAuth();
 
     // Fetch messages for this conversation
-    const { data } = useQuery({
+    const { data, isLoading, isError, error, refetch } = useQuery({
         queryKey: [`messages-${conversation._id}`],
         queryFn: async () => {
             const token = await getToken();
@@ -25,15 +29,43 @@ const ConversationMessages = ({ otherImageUrl, other, currentUserId, conversatio
         }
     });
 
-    const lastMessage = conversation.lastMessage;
-    const isMine = lastMessage?.senderId === currentUserId;
+    const messages: MessageData[] = data?.data ?? [];
 
-    const messages: Message[] = data?.data ?? [];
-    console.log(messages);
+    const errorMessage =
+        error instanceof Error && error.message
+            ? error.message
+            : "Please check your connection and try again.";
 
     return (
         <div className="flex-1 overflow-y-auto px-4 py-5 sm:px-6">
-            {!lastMessage ? (
+            {/* ---- Loading ---- */}
+            {isLoading && <MessageListSkeleton />}
+
+            {/* ---- Error ---- */}
+            {!isLoading && isError && (
+                <div className="flex h-full flex-col items-center justify-center px-6 text-center">
+                    <div className="flex size-12 items-center justify-center rounded-2xl bg-error/10 text-error">
+                        <AlertCircle className="size-6" />
+                    </div>
+                    <p className="mt-4 text-sm font-semibold text-text">
+                        Couldn't load messages
+                    </p>
+                    <p className="mt-1.5 max-w-64 text-xs leading-relaxed text-text-secondary">
+                        {errorMessage}
+                    </p>
+                    <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => void refetch()}
+                        className="mt-6 rounded-xl border-secondary/20 text-secondary hover:bg-secondary/5"
+                    >
+                        Try again
+                    </Button>
+                </div>
+            )}
+
+            {/* ---- Empty---- */}
+            {!isLoading && !isError && messages.length === 0 && (
                 <div className="flex h-full flex-col items-center justify-center text-center">
                     <div className="flex w-full max-w-[320px] flex-col items-center rounded-2xl border border-dashed border-border/60 bg-section/50 px-8 py-10">
                         <div className="flex size-14 items-center justify-center rounded-full bg-primary/10 ring-1 ring-inset ring-border/40">
@@ -57,34 +89,28 @@ const ConversationMessages = ({ otherImageUrl, other, currentUserId, conversatio
                         </p>
                     </div>
                 </div>
-            ) : (
-                <div className="mx-auto flex max-w-3xl flex-col gap-3">
-                    <div
-                        className={cn(
-                            "flex flex-col",
-                            isMine ? "items-end" : "items-start"
-                        )}
-                    >
-                        <div
-                            className={cn(
-                                "max-w-[80%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed shadow-xs sm:max-w-[70%]",
-                                isMine
-                                    ? "rounded-br-xs bg-primary text-primary-foreground"
-                                    : "rounded-bl-xs border border-border bg-card text-text"
-                            )}
+            )}
+
+            {/* ---- Messages list ---- */}
+            {!isLoading && !isError && messages.length > 0 && (
+                <ul
+                    aria-label={`Messages with ${other.fullName}`}
+                    className="flex flex-col gap-4"
+                >
+                    {messages.map((message) => (
+                        <li
+                            key={`${message.senderId._id}-${message.createdAt}`}
                         >
-                            <p className="whitespace-pre-wrap break-words">
-                                {lastMessage.text}
-                            </p>
-                        </div>
-                        <span className="mt-1 px-1 text-[11px] text-text-secondary">
-                            {formatRelativeTime(lastMessage.createdAt)}
-                        </span>
-                    </div>
-                </div>
+                            <Message
+                                message={message}
+                                isMine={message.senderId._id === currentUserId}
+                            />
+                        </li>
+                    ))}
+                </ul>
             )}
         </div>
-    )
-}
+    );
+};
 
-export default ConversationMessages
+export default ConversationMessages;
