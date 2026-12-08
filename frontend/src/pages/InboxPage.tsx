@@ -69,7 +69,7 @@ const InboxPage = () => {
                 />
             </div>
 
-            {/* ---- Right Panel: Conversation Thread / Empty State ---- */}
+            {/* ---- Right Panel: Conversation Thread ---- */}
             <div
                 className={
                     selectedConversation
