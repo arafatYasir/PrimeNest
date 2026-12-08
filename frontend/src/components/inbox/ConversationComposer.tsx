@@ -63,7 +63,7 @@ const ConversationComposer = ({ conversation, currentUserId }: ConversationCompo
                 conversationId: conversation._id,
                 senderId: {
                     _id: currentUserId,
-                    fullName: me.fullName,
+                    fullName: me?.fullName ?? "",
                     profilePic: me?.profilePic ?? ""
                 },
                 text: variables.text,
