@@ -4,7 +4,7 @@ import { Textarea } from "../ui/textarea"
 import type { ConversationType } from "@/types/global"
 import { getOtherParticipant } from "@/lib/utils";
 import { useState } from "react";
-import { messageSchema, type Message } from "@/lib/validations";
+import { messageSchema, type MessageValues } from "@/lib/validations";
 import { toast } from "sonner";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@clerk/react";
@@ -30,7 +30,7 @@ const ConversationComposer = ({ conversation, currentUserId }: ConversationCompo
 
     // Message sending mutation
     const { mutate, isPending } = useMutation({
-        mutationFn: async (message: Message) => {
+        mutationFn: async (message: MessageValues) => {
             const token = await getToken();
             return sendMessage(token ?? "", conversation._id, message)
         },

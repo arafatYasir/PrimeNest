@@ -1,15 +1,13 @@
 import { Link } from "react-router";
 import { Button } from "@/components/ui/button";
 import {
-    cn,
     getOptimizedImageUrl,
-    getInitials,
     getOtherParticipant,
-    formatRelativeTime,
 } from "@/lib/utils";
 import type { ConversationType } from "@/types/global";
 import ConversationThreadHeader from "./ConversationThreadHeader";
 import ConversationComposer from "./ConversationComposer";
+import ConversationMessages from "./ConversationMessages";
 
 interface ConversationThreadPanelProps {
     conversation: ConversationType | null;
@@ -49,8 +47,6 @@ const ConversationThreadPanel = ({
     }
 
     const other = getOtherParticipant(conversation, currentUserId);
-    const lastMessage = conversation.lastMessage;
-    const isMine = lastMessage?.senderId === currentUserId;
     const otherImageUrl = getOptimizedImageUrl(other.profilePic, {
         width: 100,
         height: 100,
@@ -68,58 +64,12 @@ const ConversationThreadPanel = ({
             />
 
             {/* ---- Messages Area ---- */}
-            <div className="flex-1 overflow-y-auto px-4 py-5 sm:px-6">
-                {!lastMessage ? (
-                    <div className="flex h-full flex-col items-center justify-center text-center">
-                        <div className="flex w-full max-w-[320px] flex-col items-center rounded-2xl border border-dashed border-border/60 bg-section/50 px-8 py-10">
-                            <div className="flex size-14 items-center justify-center rounded-full bg-primary/10 ring-1 ring-inset ring-border/40">
-                                {other.profilePic ? (
-                                    <img
-                                        src={otherImageUrl}
-                                        alt={other.fullName}
-                                        className="size-full rounded-full object-cover"
-                                    />
-                                ) : (
-                                    <span className="font-heading text-lg font-bold text-primary">
-                                        {getInitials(other.fullName)}
-                                    </span>
-                                )}
-                            </div>
-                            <h3 className="mt-6 font-heading text-base font-bold tracking-tight text-primary">
-                                Start the conversation
-                            </h3>
-                            <p className="mt-2 text-sm leading-relaxed text-text-secondary">
-                                Ask about availability, request a viewing, or discuss next steps.
-                            </p>
-                        </div>
-                    </div>
-                ) : (
-                    <div className="mx-auto flex max-w-3xl flex-col gap-3">
-                        <div
-                            className={cn(
-                                "flex flex-col",
-                                isMine ? "items-end" : "items-start"
-                            )}
-                        >
-                            <div
-                                className={cn(
-                                    "max-w-[80%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed shadow-xs sm:max-w-[70%]",
-                                    isMine
-                                        ? "rounded-br-xs bg-primary text-primary-foreground"
-                                        : "rounded-bl-xs border border-border bg-card text-text"
-                                )}
-                            >
-                                <p className="whitespace-pre-wrap break-words">
-                                    {lastMessage.text}
-                                </p>
-                            </div>
-                            <span className="mt-1 px-1 text-[11px] text-text-secondary">
-                                {formatRelativeTime(lastMessage.createdAt)}
-                            </span>
-                        </div>
-                    </div>
-                )}
-            </div>
+            <ConversationMessages
+                otherImageUrl={otherImageUrl}
+                currentUserId={currentUserId}
+                other={other}
+                conversation={conversation}
+            />
 
             {/* ---- Composer Bar ---- */}
             <ConversationComposer conversation={conversation} currentUserId={currentUserId} />

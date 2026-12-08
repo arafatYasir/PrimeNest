@@ -146,3 +146,15 @@ export interface ParticipantPreview {
     bio?: string;
     createdAt: string;
 }
+
+export interface Message {
+    conversationId: string;
+    senderId: string;
+    text?: string;
+    mediaContent?: string;
+    mediaType?: "image" | "video" | "file";
+    fileName?: string;
+    fileSize?: number;
+    createdAt: string;
+    updatedAt: string;
+}
