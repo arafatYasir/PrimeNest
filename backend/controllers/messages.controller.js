@@ -96,15 +96,16 @@ export async function createMessage(req, res, next) {
 export async function getMessages(req, res, next) {
     try {
         const userId = req.user._id;
-        const { conversationId } = req.params;
+        const { id: conversationId } = req.params;
 
         // Validate page and limit parameters
         let page = parseInt(req.query.page) || 1;
         let limit = parseInt(req.query.limit) || 30;
 
         // Validate constraints
-        if (page < 1) page = 1;
-        if (limit < 1) limit = 1;
+        page = Math.abs(page);
+        limit = Math.abs(limit);
+        
         if (limit > 100) limit = 100;
 
         const skip = (page - 1) * limit;

@@ -57,4 +57,4 @@ export type PropertyEditFormValues = z.infer<typeof propertyEditSchema>;
 export const messageSchema = z.object({
     text: z.string()
 });
-export type Message = z.infer<typeof messageSchema>;
+export type MessageValues = z.infer<typeof messageSchema>;
