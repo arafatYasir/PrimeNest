@@ -35,7 +35,7 @@ const Message = ({ message, isMine }: MessageProps) => {
         <div className={cn("flex flex-col", isMine ? "items-end" : "items-start")}>
             <div
                 className={cn(
-                    "max-w-[80%] overflow-hidden rounded-2xl shadow-sm sm:max-w-[70%]",
+                    "max-w-[80%] overflow-hidden rounded-2xl shadow-sm sm:max-w-[70%] md:max-w-[50%]",
                     isMine
                         ? "rounded-br-xs bg-secondary text-white"
                         : "rounded-bl-xs bg-card text-text"
