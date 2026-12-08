@@ -394,6 +394,8 @@ export const sendMessage = async (token: string, conversationId: string, message
             "Authorization": `Bearer ${token}`
         },
         body: JSON.stringify(message)
+    }).catch(() => {
+        throw new Error("Network error. Please try again later.");
     });
 
     const data = await res.json();
