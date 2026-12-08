@@ -148,6 +148,7 @@ export interface ParticipantPreview {
 }
 
 export interface Message {
+    _id: string;
     conversationId: string;
     senderId: {
         _id: string;
