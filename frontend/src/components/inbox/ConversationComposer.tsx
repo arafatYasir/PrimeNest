@@ -1,7 +1,7 @@
 import { Paperclip, SendHorizontal, Smile } from "lucide-react"
 import { Button } from "../ui/button"
 import { Textarea } from "../ui/textarea"
-import type { ConversationType } from "@/types/global"
+import type { ConversationType, Message } from "@/types/global"
 import { getOtherParticipant } from "@/lib/utils";
 import { useState } from "react";
 import { messageSchema, type MessageValues } from "@/lib/validations";
@@ -14,6 +14,10 @@ interface ConversationResponse {
     data: ConversationType[]
 };
 
+interface MessagesResponse {
+    data: Message[]
+};
+
 interface ConversationComposerProps {
     conversation: ConversationType;
     currentUserId: string;
@@ -24,20 +28,81 @@ const ConversationComposer = ({ conversation, currentUserId }: ConversationCompo
     const queryClient = useQueryClient();
 
     const other = getOtherParticipant(conversation, currentUserId);
+    const me = conversation.participants.find((p) => p._id === currentUserId);
 
     // Get the user's token
     const { getToken } = useAuth();
 
-    // Message sending mutation
+    // Message sending mutation with optimistic cache updates
     const { mutate, isPending } = useMutation({
         mutationFn: async (message: MessageValues) => {
             const token = await getToken();
             return sendMessage(token ?? "", conversation._id, message)
         },
-        onSuccess: (data) => {
+        onMutate: async (variables) => {
+            const messagesKey = ["messages", conversation._id];
+            const conversationsKey = ["conversations", currentUserId];
+
+            // Cancel outgoing queries for messages and conversations to avoid stale overwrites
+            await Promise.all([
+                queryClient.cancelQueries({ queryKey: messagesKey }),
+                queryClient.cancelQueries({ queryKey: conversationsKey })
+            ]);
+
+            // Snapshot the current cache state for rollback
+            const previousMessages = queryClient.getQueryData<MessagesResponse>(messagesKey);
+            const previousConversations = queryClient.getQueryData<ConversationResponse>(conversationsKey);
+
+            // Clear the textarea immediately
             setText("");
 
-            // Update the conversations cache to show the new message immediately
+            // Insert a temporary "pending" message with a temp ID
+            const now = new Date().toISOString();
+            const optimisticMessage: Message = {
+                _id: `temp-${crypto.randomUUID()}`,
+                conversationId: conversation._id,
+                senderId: {
+                    _id: currentUserId,
+                    fullName: me.fullName,
+                    profilePic: me?.profilePic ?? ""
+                },
+                text: variables.text,
+                createdAt: now,
+                updatedAt: now
+            };
+            const optimisticMessageId = optimisticMessage._id;
+
+            queryClient.setQueryData<MessagesResponse>(messagesKey, (old) => {
+                if (!old || !old.data) return old;
+
+                return {
+                    ...old,
+                    data: [...old.data, optimisticMessage]
+                }
+            });
+
+            // Context used for rollback
+            return {
+                previousMessages,
+                previousConversations,
+                optimisticMessageId,
+                text
+            };
+        },
+        onSuccess: (data, _variables, context) => {
+            // Replace the temporary message with the official server response,
+            queryClient.setQueryData<MessagesResponse>(["messages", conversation._id], (old) => {
+                if (!old || !old.data) return old;
+
+                const withoutOptimisticMessage = old.data.filter((m) => m._id !== context?.optimisticMessageId);
+
+                return {
+                    ...old,
+                    data: [...withoutOptimisticMessage, data.data]
+                }
+            });
+
+            // Update the conversations cache to show the new message immediately as last message
             queryClient.setQueryData<ConversationResponse>(["conversations", currentUserId], (old) => {
                 if (!old || !old.data) return old;
 
@@ -59,7 +124,16 @@ const ConversationComposer = ({ conversation, currentUserId }: ConversationCompo
                 };
             });
         },
-        onError: (error) => {
+        onError: (error, _variables, context) => {
+            // Rollback the query cache to the snapshot state
+            if (context) {
+                queryClient.setQueryData<MessagesResponse>(["messages", conversation._id], context.previousMessages);
+                queryClient.setQueryData<ConversationResponse>(["conversations", currentUserId], context.previousConversations);
+
+                // Restore the failed message text for retry
+                setText(context.text);
+            }
+
             toast.error(error.message, {
                 className: "text-error!"
             });
@@ -68,6 +142,8 @@ const ConversationComposer = ({ conversation, currentUserId }: ConversationCompo
 
     // Functions
     const handleSend = async () => {
+        if (!text.trim()) return;
+
         // Validate message contents
         const result = messageSchema.safeParse({ text });
 

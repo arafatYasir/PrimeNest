@@ -21,7 +21,7 @@ const ConversationMessages = ({ otherImageUrl, other, currentUserId, conversatio
 
     // Fetch messages for this conversation
     const { data, isLoading, isError, error, refetch } = useQuery({
-        queryKey: [`messages-${conversation._id}`],
+        queryKey: ["messages", conversation._id],
         queryFn: async () => {
             const token = await getToken();
 
