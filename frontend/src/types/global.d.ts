@@ -149,7 +149,11 @@ export interface ParticipantPreview {
 
 export interface Message {
     conversationId: string;
-    senderId: string;
+    senderId: {
+        _id: string;
+        fullName: string;
+        profilePic: string;
+    };
     text?: string;
     mediaContent?: string;
     mediaType?: "image" | "video" | "file";
