@@ -81,6 +81,33 @@ const ConversationComposer = ({ conversation, currentUserId }: ConversationCompo
                 }
             });
 
+            // Optimistically re-order the conversations list and upadte last message
+            queryClient.setQueryData<ConversationResponse>(conversationsKey, (old) => {
+                if (!old || !old.data) return old;
+
+                const activeIndex = old.data.findIndex((c) => c._id === conversation._id);
+                const active = activeIndex !== -1 ? old.data[activeIndex] : conversation;
+                const others = activeIndex !== -1
+                    ? [...old.data.slice(0, activeIndex), ...old.data.slice(activeIndex + 1)]
+                    : old.data;
+
+                return {
+                    ...old,
+                    data: [
+                        {
+                            ...active,
+                            lastMessage: {
+                                text: variables.text,
+                                senderId: currentUserId,
+                                createdAt: now
+                            },
+                            unreadCount: 0
+                        },
+                        ...others
+                    ]
+                }
+            });
+
             // Context used for rollback
             return {
                 previousMessages,

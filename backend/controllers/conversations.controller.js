@@ -61,7 +61,7 @@ export async function getAllConversations(req, res, next) {
         // Fetch limit + 1 to check for next page
         const conversations = await Conversation.find({
             participants: { $in: [userId] },
-        }).populate("participants", "fullName email phone profilePic bio createdAt").sort({ createdAt: -1, unreadCount: -1 }).skip(skip).limit(limit + 1);
+        }).populate("participants", "fullName email phone profilePic bio createdAt").sort({ "lastMessage.createdAt": -1, createdAt: -1 }).skip(skip).limit(limit + 1);
 
         const hasNextPage = conversations.length > limit;
 
