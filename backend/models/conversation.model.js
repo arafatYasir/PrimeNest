@@ -25,10 +25,19 @@ const conversationSchema = new Schema(
                 type: Date
             }
         },
-        unreadCount: {
-            type: Number,
-            required: true,
-            default: 0
+        unreadCounts: {
+            type: Map,
+            of: Number,
+            default: () => new Map()
+        },
+        favoritedBy: {
+            type: [
+                {
+                    type: mongoose.Schema.Types.ObjectId,
+                    ref: "User"
+                }
+            ],
+            default: []
         }
     },
     {
