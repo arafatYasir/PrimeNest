@@ -157,7 +157,7 @@ export interface Message {
     };
     text?: string;
     mediaContent?: string;
-    mediaType?: "image" | "video" | "file";
+    mediaType?: "image" | "video" | "raw";
     fileName?: string;
     fileSize?: number;
     createdAt: string;

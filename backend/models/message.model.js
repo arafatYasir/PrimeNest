@@ -20,7 +20,7 @@ const messageSchema = new Schema(
         },
         mediaType: {
             type: String,
-            enum: ["image", "video", "file"]
+            enum: ["image", "video", "raw"]
         },
         fileName: {
             type: String

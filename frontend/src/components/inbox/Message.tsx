@@ -65,7 +65,7 @@ const Message = ({ message, isMine }: MessageProps) => {
                 )}
 
                 {/* ---- Media: file attachment chip ---- */}
-                {message.mediaType === "file" &&
+                {message.mediaType === "raw" &&
                     (message.mediaContent ? (
                         <a
                             href={message.mediaContent}

@@ -1,4 +1,4 @@
-export type AttachmentCategory = "image" | "video" | "file";
+export type AttachmentCategory = "image" | "video" | "raw";
 
 export const ACCEPTED_MIME_TYPES: string[] = [
     // Images
@@ -22,7 +22,7 @@ export const ACCEPTED_MIME_TYPES: string[] = [
 export const MAX_FILE_SIZES: Record<AttachmentCategory, number> = {
     image: 10 * 1024 * 1024, // 10 MB
     video: 50 * 1024 * 1024, // 50 MB
-    file: 10 * 1024 * 1024 // 10 MB
+    raw: 10 * 1024 * 1024 // 10 MB
 };
 
 const MIME_TO_CATEGORY: Record<AttachmentCategory, string[]> = {
@@ -39,7 +39,7 @@ const MIME_TO_CATEGORY: Record<AttachmentCategory, string[]> = {
         "video/quicktime",
         "video/x-msvideo"
     ],
-    file: [
+    raw: [
         "application/pdf",
         "application/zip",
         "application/msword",
@@ -56,8 +56,8 @@ export function getAttachmentCategory(file: File): AttachmentCategory | null {
     if (MIME_TO_CATEGORY.video.includes(type)) {
         return "video";
     }
-    if (MIME_TO_CATEGORY.file.includes(type)) {
-        return "file";
+    if (MIME_TO_CATEGORY.raw.includes(type)) {
+        return "raw";
     }
     return null;
 }
