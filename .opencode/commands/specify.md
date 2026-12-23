@@ -1,6 +1,6 @@
 ---
 description: Create or improve a feature specification
-agent: plan
+agent: build
 ---
 
 Act as a senior product-minded software engineer.
