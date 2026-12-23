@@ -7,7 +7,7 @@ export async function createMessage(req, res, next) {
     try {
         const userId = req.user._id;
         const { id: conversationId } = req.params;
-        const { text } = req.body;
+        const text = typeof req.body.text === "string" ? req.body.text : "";
 
         // Validate if text or file is present
         if (!text.trim() && !req.file) {
@@ -49,8 +49,10 @@ export async function createMessage(req, res, next) {
             const timestamp = Date.now();
             const randomBytes = Math.random().toString(36).substring(2, 10);
             const uniqueId = `${timestamp}_${randomBytes}`;
-            const fileExtension = req.file.originalname.split('.').pop();
-            const publicId = `PrimeNest/messages/${conversationId}/${uniqueId}.${fileExtension}`;
+            const dotIndex = req.file.originalname.lastIndexOf(".");
+            const rawExt = dotIndex > 0 ? req.file.originalname.slice(dotIndex + 1) : "";
+            const safeExt = rawExt.toLowerCase().replace(/[^a-z0-9]/g, "") || "bin";
+            const publicId = `PrimeNest/messages/${conversationId}/${uniqueId}.${safeExt}`;
 
             // Upload to Cloudinary
             const cloudinaryResult = await uploadToCloudinary(req.file.buffer, publicId, fileCategory);

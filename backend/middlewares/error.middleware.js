@@ -7,6 +7,11 @@ const errorMiddleware = (err, req, res, next) => {
         message = "Invalid ID format";
     }
 
+    if (err.code === "LIMIT_FILE_SIZE") {
+        statusCode = 413;
+        message = "File exceeds 50 MB limit";
+    }
+
     console.error(`[Error] ${message}`, err.stack);
 
     res.status(statusCode).json({
