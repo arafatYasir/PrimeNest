@@ -74,6 +74,10 @@ export async function createMessage(req, res, next) {
             .populate("senderId", "fullName profilePic");
 
         // Update conversation's last message and unread count
+        const otherParticipant = conversation.participants.find(
+            (p) => p.toString() !== userId.toString()
+        );
+
         await Conversation.findByIdAndUpdate(conversationId, {
             $set: {
                 lastMessage: {
@@ -82,7 +86,7 @@ export async function createMessage(req, res, next) {
                     createdAt: message.createdAt
                 }
             },
-            $inc: { unreadCount: 1 } // Increment for other participant
+            $inc: { [`unreadCounts.${otherParticipant}`]: 1 }
         });
 
         return res.status(200).json({
@@ -136,7 +140,7 @@ export async function getMessages(req, res, next) {
 
         // Reset unread count for this conversation for the current user
         await Conversation.findByIdAndUpdate(conversationId, {
-            $set: { unreadCount: 0 }
+            $set: { [`unreadCounts.${userId}`]: 0 }
         });
 
         return res.status(200).json({
