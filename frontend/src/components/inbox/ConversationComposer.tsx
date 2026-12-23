@@ -343,7 +343,7 @@ const ConversationComposer = ({ conversation, currentUserId }: ConversationCompo
                         )}
 
                         <span className="ml-auto rounded-full bg-section px-2 py-0.5 text-[11px] font-medium capitalize text-text-secondary">
-                            {attachment.category}
+                            {attachment.category === "raw" ? "File" : attachment.category}
                         </span>
 
                         <Button
