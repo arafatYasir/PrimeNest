@@ -387,16 +387,35 @@ export const fetchConversations = async (token: string, page: number, limit: num
 }
 
 export const sendMessage = async (token: string, conversationId: string, message: MessageValues) => {
-    const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/conversations/${conversationId}/messages`, {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${token}`
-        },
-        body: JSON.stringify(message)
-    }).catch(() => {
-        throw new Error("Network error. Please try again later.");
-    });
+    const url = `${import.meta.env.VITE_API_BASE_URL}/conversations/${conversationId}/messages`;
+
+    let res: Response;
+    if (message.file) {
+        const formData = new FormData();
+        formData.append("file", message.file);
+        formData.append("text", message.text);
+
+        res = await fetch(url, {
+            method: "POST",
+            headers: {
+                "Authorization": `Bearer ${token}`
+            },
+            body: formData
+        }).catch(() => {
+            throw new Error("Network error. Please try again later.");
+        });
+    } else {
+        res = await fetch(url, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify(message)
+        }).catch(() => {
+            throw new Error("Network error. Please try again later.");
+        });
+    }
 
     const data = await res.json();
 
