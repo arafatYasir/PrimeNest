@@ -335,7 +335,7 @@ const ConversationComposer = ({ conversation, currentUserId }: ConversationCompo
                             </span>
                         )}
 
-                        {attachment.category === "file" && (
+                        {attachment.category === "raw" && (
                             <span className="flex min-w-0 flex-1 flex-col">
                                 <span className="truncate text-sm font-medium">{attachment.file.name}</span>
                                 <span className="text-xs text-text-secondary">{formatFileSize(attachment.file.size)}</span>

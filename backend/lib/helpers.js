@@ -44,7 +44,7 @@ export function getFileTypeCategory(file) {
     const mimeToCategory = {
         image: ["image/png", "image/jpeg", "image/jpg", "image/gif", "image/webp"],
         video: ["video/mp4", "video/webm", "video/quicktime", "video/x-msvideo"],
-        file: ["application/pdf", "application/zip", "application/msword",
+        raw: ["application/pdf", "application/zip", "application/msword",
             "application/vnd.openxmlformats-officedocument.wordprocessingml.document"]
     };
 
@@ -54,11 +54,11 @@ export function getFileTypeCategory(file) {
         }
     }
 
-    return "file";
+    return "raw";
 }
 
 export const maxFileSizes = {
     image: 10 * 1024 * 1024,  // 10 MB
     video: 50 * 1024 * 1024,  // 50 MB
-    file: 10 * 1024 * 1024    // 10 MB
+    raw: 10 * 1024 * 1024    // 10 MB
 };
