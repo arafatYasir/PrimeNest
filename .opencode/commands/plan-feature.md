@@ -1,6 +1,6 @@
 ---
 description: Plan implementation of an approved feature
-agent: plan
+agent: build
 ---
 
 Feature: $ARGUMENTS
