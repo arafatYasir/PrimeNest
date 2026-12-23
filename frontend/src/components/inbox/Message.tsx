@@ -1,4 +1,4 @@
-import { FileText } from "lucide-react";
+import { Clock, FileText } from "lucide-react";
 import { cn, formatFileSize, formatRelativeTime } from "@/lib/utils";
 import type { Message as MessageData } from "@/types/global";
 
@@ -11,6 +11,7 @@ const Message = ({ message, isMine }: MessageProps) => {
     const hasText = Boolean(message.text);
     const hasMedia = Boolean(message.mediaContent);
     const fileSize = formatFileSize(message.fileSize);
+    const isSending = message._id.startsWith("temp-");
 
     const fileChip = (
         <span className="flex min-w-0 flex-1 items-center gap-3">
@@ -99,8 +100,15 @@ const Message = ({ message, isMine }: MessageProps) => {
                 )}
             </div>
 
-            <span className="mt-1 px-1 text-[11px] text-text-secondary">
-                {formatRelativeTime(message.createdAt)}
+            <span className="mt-1 flex items-center gap-1 px-1 text-[11px] text-text-secondary">
+                {isSending ? (
+                    <>
+                        <Clock className="size-3" aria-hidden />
+                        Sending…
+                    </>
+                ) : (
+                    formatRelativeTime(message.createdAt)
+                )}
             </span>
         </div>
     );
