@@ -61,16 +61,41 @@ export async function getAllConversations(req, res, next) {
         // Fetch limit + 1 to check for next page
         const conversations = await Conversation.find({
             participants: { $in: [userId] },
-        }).populate("participants", "fullName email phone profilePic bio createdAt").sort({ "lastMessage.createdAt": -1, createdAt: -1 }).skip(skip).limit(limit + 1);
+        })
+            .populate("participants", "fullName email phone profilePic bio createdAt")
+            .sort({ "lastMessage.createdAt": -1, createdAt: -1 })
+            .skip(skip)
+            .limit(limit + 1)
+            .lean();
 
         const hasNextPage = conversations.length > limit;
 
         // Remove the extra document if it exists
         const data = hasNextPage ? conversations.slice(0, limit) : conversations;
 
+        // Transform for caller-scoped unreadCount and isFavorite
+        const transformedData = data.map((conv) => {
+            const convObj = { ...conv };
+
+            // Caller-scoped fields
+            const callerIdStr = userId.toString();
+            const unreadCount = convObj.unreadCounts[callerIdStr] ?? 0;
+            const isFavorite = convObj.favoritedBy?.some((id) => id.toString() === callerIdStr) ?? false;
+
+            // Strip raw and legacy fields
+            delete convObj.unreadCounts;
+            delete convObj.favoritedBy;
+
+            // Assign computed fields
+            convObj.unreadCount = unreadCount;
+            convObj.isFavorite = isFavorite;
+
+            return convObj;
+        });
+
         return res.status(200).json({
             success: true,
-            data: data,
+            data: transformedData,
             pagination: {
                 hasNextPage
             }
