@@ -14,14 +14,14 @@ const Message = ({ message, isMine }: MessageProps) => {
     const isSending = message._id.startsWith("temp-");
 
     const fileChip = (
-        <span className="flex min-w-0 flex-1 items-center gap-3">
+        <span className="flex min-w-0 flex-1 items-center gap-3 border p-2 rounded-xl hover:border-primary">
             <span
                 className={cn(
                     "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg",
-                    isMine ? "bg-primary-foreground/15" : "bg-section"
+                    isMine ? "bg-section/20" : "bg-section"
                 )}
             >
-                <FileText className="h-4 w-4" aria-hidden />
+                <FileText className="size-5" aria-hidden />
             </span>
             <span className="flex min-w-0 flex-col">
                 <span className="truncate text-sm font-medium">{message.fileName ?? "Attachment"}</span>
@@ -73,8 +73,8 @@ const Message = ({ message, isMine }: MessageProps) => {
                             rel="noopener noreferrer"
                             aria-label={message.fileName ? `Download ${message.fileName}` : "Download attachment"}
                             className={cn(
-                                "flex w-full items-center gap-3 px-4 py-3 transition-colors",
-                                isMine ? "hover:bg-primary-foreground/10" : "hover:bg-section/70"
+                                "flex w-full items-center gap-3 px-4 py-3",
+                                isMine && "bg-secondary"
                             )}
                         >
                             {fileChip}
@@ -87,7 +87,7 @@ const Message = ({ message, isMine }: MessageProps) => {
 
                 {/* ---- Caption text ---- */}
                 {hasText && (
-                    <p className="whitespace-pre-wrap break-words px-4 py-2.5 text-sm leading-relaxed">
+                    <p className="whitespace-pre-wrap wrap-break-word px-4 py-2.5 text-sm leading-relaxed">
                         {message.text}
                     </p>
                 )}
