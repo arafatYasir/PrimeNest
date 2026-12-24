@@ -1,19 +1,48 @@
+import { useEffect } from "react";
 import { useSearchParams } from "react-router";
 import { useAuth } from "@clerk/react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { fetchConversations } from "@/lib/apiCalls";
 import { useAuthStore } from "@/stores/useAuthStore";
 import type { ConversationType } from "@/types/global";
 import ConversationListPanel from "@/components/inbox/ConversationListPanel";
 import ConversationThreadPanel from "@/components/inbox/ConversationThreadPanel";
 
+interface ConversationResponse {
+    data: ConversationType[]
+}
+
 const InboxPage = () => {
     const user = useAuthStore((state) => state.user);
     const { getToken } = useAuth();
+    const queryClient = useQueryClient();
     
     const [searchParams, setSearchParams] = useSearchParams();
 
     const selectedId = searchParams.get("conversationId");
+
+    // Mark unread count to 0 when a chat thread is opened
+    useEffect(() => {
+        if (!selectedId || !user?._id) return;
+
+        queryClient.setQueryData<ConversationResponse>(
+            ["conversations", user._id],
+            (old) => {
+                if (!old?.data) return old;
+
+                let changed = false;
+                const data = old.data.map((c) => {
+                    if (c._id === selectedId && c.unreadCount !== 0) {
+                        changed = true;
+                        return { ...c, unreadCount: 0 };
+                    }
+                    return c;
+                });
+
+                return changed ? { ...old, data } : old;
+            }
+        );
+    }, [selectedId, user?._id, queryClient]);
 
     const {
         data,
