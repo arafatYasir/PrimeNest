@@ -43,6 +43,10 @@ const ConversationListPanel = ({
             filtered = filtered.filter((conv) => conv.unreadCount > 0);
         }
 
+        if (activeTab === "favourites") {
+            filtered = filtered.filter((conv) => conv.isFavorite === true);
+        }
+
         // Search Filtering
         if (searchQuery.trim()) {
             const query = searchQuery.toLowerCase();
@@ -63,6 +67,33 @@ const ConversationListPanel = ({
         (sum, conv) => sum + (conv.unreadCount > 0 ? 1 : 0),
         0
     );
+
+    const emptyState = (() => {
+        if (searchQuery.trim()) {
+            return {
+                title: "No results found",
+                description:
+                    "Try adjusting your search or filters to find what you're looking for.",
+            };
+        }
+        if (activeTab === "unread") {
+            return {
+                title: "No unread conversations",
+                description: "You're all caught up.",
+            };
+        }
+        if (activeTab === "favourites") {
+            return {
+                title: "No favorites yet",
+                description: "Tap the star on any conversation",
+            };
+        }
+        return {
+            title: "No results found",
+            description:
+                "Try adjusting your search or filters to find what you're looking for.",
+        };
+    })();
 
     return (
         <aside
@@ -192,10 +223,10 @@ const ConversationListPanel = ({
                             <Search className="size-6" />
                         </div>
                         <p className="mt-4 text-sm font-semibold text-text">
-                            No results found
+                            {emptyState.title}
                         </p>
                         <p className="mt-1.5 max-w-60 text-xs leading-relaxed text-text-secondary">
-                            Try adjusting your search or filters to find what you're looking for.
+                            {emptyState.description}
                         </p>
                         <Button
                             variant="ghost"
