@@ -105,3 +105,80 @@ export async function getAllConversations(req, res, next) {
         next(e);
     }
 }
+
+export async function markConversationRead(req, res, next) {
+    try {
+        const userId = req.user._id;
+        const { id: conversationId } = req.params;
+
+        // Validate conversation exists and user is a participant
+        const conversation = await Conversation.findOne({
+            _id: conversationId,
+            participants: { $in: [userId] }
+        });
+
+        if (!conversation) {
+            const error = new Error("Conversation not found or access denied");
+            error.statusCode = 404;
+
+            throw error;
+        }
+
+        // Idempotently clear the caller's unread counter
+        await Conversation.findByIdAndUpdate(conversationId, {
+            $set: { [`unreadCounts.${userId}`]: 0 }
+        });
+
+        return res.status(200).json({
+            success: true,
+            data: {
+                id: conversationId,
+                unreadCount: 0
+            }
+        });
+    }
+    catch (e) {
+        next(e);
+    }
+}
+
+export async function toggleConversationFavorite(req, res, next) {
+    try {
+        const userId = req.user._id;
+        const { id: conversationId } = req.params;
+
+        // Validate conversation exists and user is a participant
+        const conversation = await Conversation.findOne({
+            _id: conversationId,
+            participants: { $in: [userId] }
+        });
+
+        if (!conversation) {
+            const error = new Error("Conversation not found or access denied");
+            error.statusCode = 404;
+
+            throw error;
+        }
+
+        // Determine current state, then apply the atomic toggle
+        const isFavorite = conversation.favoritedBy.some(
+            (id) => id.equals(userId)
+        );
+        const update = isFavorite
+            ? { $pull: { favoritedBy: userId } }
+            : { $addToSet: { favoritedBy: userId } };
+
+        await Conversation.findByIdAndUpdate(conversationId, update);
+
+        return res.status(200).json({
+            success: true,
+            data: {
+                id: conversationId,
+                isFavorite: !isFavorite
+            }
+        });
+    }
+    catch (e) {
+        next(e);
+    }
+}

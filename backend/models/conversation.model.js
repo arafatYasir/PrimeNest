@@ -28,7 +28,7 @@ const conversationSchema = new Schema(
         unreadCounts: {
             type: Map,
             of: Number,
-            default: () => new Map()
+            default: {}
         },
         favoritedBy: {
             type: [
