@@ -126,13 +126,13 @@ export interface ConversationType {
     _id: string;
     participants: ParticipantPreview[];
     participantHash: string;
-    propertyId: string;
     lastMessage?: {
         text: string;
         senderId: string;
         createdAt: string;
     }
     unreadCount: number;
+    isFavorite: boolean;
     createdAt: string;
     updatedAt: string;
 }
