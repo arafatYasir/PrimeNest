@@ -426,6 +426,40 @@ export const sendMessage = async (token: string, conversationId: string, message
     return data;
 }
 
+export const toggleConversationFavorite = async (token: string, conversationId: string) => {
+    const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/conversations/${conversationId}/favorite`, {
+        method: "PATCH",
+        headers: {
+            "Authorization": `Bearer ${token}`
+        }
+    });
+
+    const data = await res.json();
+
+    if (!data.success) {
+        throw new Error(data.message || "Failed to update conversation favorite status");
+    }
+
+    return data.data;
+}
+
+export const markConversationRead = async (token: string, conversationId: string) => {
+    const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/conversations/${conversationId}/read`, {
+        method: "PATCH",
+        headers: {
+            "Authorization": `Bearer ${token}`
+        }
+    });
+
+    const data = await res.json();
+
+    if (!data.success) {
+        throw new Error(data.message || "Failed to mark conversation as read");
+    }
+
+    return data.data;
+}
+
 export const getMessages = async (token: string, conversationId: string, page?: number, limit?: number) => {
     const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/conversations/${conversationId}/messages?page=${page}&limit=${limit}`, {
         method: "GET",
