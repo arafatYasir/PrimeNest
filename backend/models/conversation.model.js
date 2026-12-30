@@ -38,6 +38,10 @@ const conversationSchema = new Schema(
                 }
             ],
             default: []
+        },
+        lastActivityAt: {
+            type: Date,
+            default: () => new Date()
         }
     },
     {
@@ -46,6 +50,7 @@ const conversationSchema = new Schema(
 );
 
 conversationSchema.index({ participantHash: 1 }, { unique: true });
+conversationSchema.index({ participants: 1, lastActivityAt: -1, _id: -1 });
 
 const Conversation = mongoose.model("Conversation", conversationSchema);
 export default Conversation;

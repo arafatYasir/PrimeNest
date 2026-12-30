@@ -26,7 +26,7 @@ const ConversationThreadPanel = ({
                 <img
                     src="/images/two_people_chatting.webp"
                     alt="Two people chatting illustration"
-                    className="h-auto w-full max-w-[280px] object-contain"
+                    className="h-auto w-full max-w-70 object-contain"
                 />
                 <h2 className="mt-8 font-heading text-2xl font-bold tracking-tight text-primary">
                     Your Inbox
