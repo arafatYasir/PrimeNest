@@ -1,3 +1,4 @@
+import { useLayoutEffect, useMemo, useRef } from "react";
 import { getMessages } from "@/lib/apiCalls";
 import { getInitials } from "@/lib/utils";
 import type { ConversationType, Message as MessageData, ParticipantPreview } from "@/types/global";
@@ -16,6 +17,8 @@ interface ConversationMessagesProps {
 }
 
 const ConversationMessages = ({ otherImageUrl, other, currentUserId, conversation }: ConversationMessagesProps) => {
+    const scrollRef = useRef<HTMLDivElement>(null);
+
     // Get user's token
     const { getToken } = useAuth();
 
@@ -29,7 +32,16 @@ const ConversationMessages = ({ otherImageUrl, other, currentUserId, conversatio
         }
     });
 
-    const messages: MessageData[] = data?.data ?? [];
+    const messages: MessageData[] = useMemo(() => {
+        return data?.data ?? [];
+    }, [data?.data]);
+
+    // Scroll to bottom instantly when messages load or change
+    useLayoutEffect(() => {
+        if (scrollRef.current) {
+            scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+        }
+    }, [messages, isLoading]);
 
     const errorMessage =
         error instanceof Error && error.message
@@ -37,7 +49,10 @@ const ConversationMessages = ({ otherImageUrl, other, currentUserId, conversatio
             : "Please check your connection and try again.";
 
     return (
-        <div className="flex-1 overflow-y-auto px-4 py-5 sm:px-6">
+        <div
+            ref={scrollRef}
+            className="flex-1 overflow-y-auto px-4 py-5 sm:px-6"
+        >
             {/* ---- Loading ---- */}
             {isLoading && <MessageListSkeleton />}
 
